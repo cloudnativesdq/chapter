@@ -68,13 +68,8 @@ jobs:
 
             if [[ "$command_type" == "all" || "$command_type" == "milestones" ]]; then
               SELECTED_PERIOD=$(echo "$issue_body" | grep -A 2 "Periodo Sugerido (Trimestre)" | tail -n 1 | xargs)
-              case "$SELECTED_PERIOD" in
-                *"Q1"*) MILESTONE_TITLE="2026 Q1" ;;
-                *"Q2"*) MILESTONE_TITLE="2026 Q2" ;;
-                *"Q3"*) MILESTONE_TITLE="2026 Q3" ;;
-                *"Q4"*) MILESTONE_TITLE="2026 Q4" ;;
-                *) MILESTONE_TITLE="2026 Q1" ;;
-              esac
+              # "2027 Ene-Mar (Q1)" -> "2027 Q1"
+              MILESTONE_TITLE=$(echo "$SELECTED_PERIOD" | sed -nE 's/^(20[0-9]{2}) .*\((Q[1-4])\).*$/\1 \2/p')
               
               MILESTONE_NUMBER=$(gh api repos/${REPO}/milestones --jq ".[] | select(.title == \"$MILESTONE_TITLE\") | .number")
               if [ -n "$MILESTONE_NUMBER" ]; then
@@ -84,7 +79,7 @@ jobs:
                   summary="$summary"$'\n'"- ❌ Error al asignar milestone"
                 fi
               else
-                summary="$summary"$'\n'"- ⚠️ No se encontró el milestone '$MILESTONE_TITLE'"
+                summary="$summary"$'\n'"- ⚠️ No se encontró el milestone para el periodo '$SELECTED_PERIOD'"
               fi
             fi
 
