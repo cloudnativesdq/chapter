@@ -22,7 +22,7 @@ El código del sitio web está en [cloudnativesdq/website](https://github.com/cl
 - No inventes fechas, sedes, patrocinadores, ponentes, precios ni cantidades. Si falta un dato, pregunta.
 - No cambies el sentido de las reglas de seguridad, privacidad de fotos, alérgenos o Código de Conducta sin que lo pida el equipo organizador.
 - El repositorio es público: no agregues correos, teléfonos ni otros datos personales.
-- El workflow lee el texto del formulario (`Workshop`, `Session`, `Virtual`, `Onsite`, `Q1` a `Q4`, `Periodo Sugerido (Trimestre)`). Si cambias esas opciones, cambia también el workflow. Los trimestres y los milestones llevan el año escrito en los dos archivos.
+- El workflow lee el texto del formulario (`Workshop`, `Session`, `Virtual`, `Onsite`, `Q1` a `Q4`, `Periodo Sugerido (Trimestre)`). Si cambias esas opciones, cambia también el workflow. Cada año hay que cambiar los trimestres del formulario, crear los milestones con el mismo formato (`2027 Q1`) y comprobar que el workflow los asigna.
 - Trabaja en una rama y abre un pull request. No comentes, etiquetes ni cierres issues si no te lo piden.
 
 ## Antes de terminar
